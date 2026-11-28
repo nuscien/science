@@ -61,7 +61,7 @@ public abstract class UserItemRelatedInfo : RelatedResourceEntityInfo<BaseAccoun
 #if NETCOREAPP
     [Column("ownertype")]
 #endif
-    public AccountEntityTypes AccountType // ToDo: Update logic
+    public AccountEntityTypes AccountType
     {
         get => GetCurrentProperty<AccountEntityTypes>();
         protected set => SetCurrentProperty(value);

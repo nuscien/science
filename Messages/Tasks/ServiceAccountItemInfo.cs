@@ -56,10 +56,30 @@ public class ServiceAccountItemInfo : BaseUserItemInfo
 #if NETCOREAPP
     [NotMapped]
 #endif
-    public IBasicPublisherInfo Publisher // ToDo: DB column
+    public IBasicPublisherInfo Publisher
     {
         get => GetCurrentProperty<IBasicPublisherInfo>();
         set => SetCurrentProperty(value);
+    }
+
+    /// <summary>
+    /// Gets or sets the publisher identifier.
+    /// </summary>
+    [JsonIgnore]
+#if NETCOREAPP
+    [Column("publisher")]
+#endif
+    public string PublisherId
+    {
+        get
+        {
+            return Publisher?.Id;
+        }
+
+        set
+        {
+            if (Publisher?.Id != value) Publisher = value is null ? null : new BasicPublisherInfo(value, null);
+        }
     }
 
     /// <summary>

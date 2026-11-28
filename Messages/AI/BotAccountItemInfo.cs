@@ -97,10 +97,30 @@ public class BotAccountItemInfo : BaseUserItemInfo
 #if NETCOREAPP
     [NotMapped]
 #endif
-    public IBasicPublisherInfo Publisher // ToDo: DB column
+    public IBasicPublisherInfo Publisher
     {
         get => GetCurrentProperty<IBasicPublisherInfo>();
         set => SetCurrentProperty(value);
+    }
+
+    /// <summary>
+    /// Gets or sets the publisher identifier.
+    /// </summary>
+    [JsonIgnore]
+#if NETCOREAPP
+    [Column("publisher")]
+#endif
+    public string PublisherId
+    {
+        get
+        {
+            return Publisher?.Id;
+        }
+
+        set
+        {
+            if (Publisher?.Id != value) Publisher = value is null ? null : new BasicPublisherInfo(value, null);
+        }
     }
 
     /// <summary>
@@ -135,11 +155,23 @@ public class BotAccountItemInfo : BaseUserItemInfo
     }
 }
 
+/// <summary>
+/// The settings of bot account item.
+/// </summary>
 public class BotAccountItemSettings
 {
+    /// <summary>
+    /// The endpoint URI.
+    /// </summary>
     public Uri Endpoint { get; set; }
 
+    /// <summary>
+    /// The additional arguments.
+    /// </summary>
     public string Argument { get; set; }
 
+    /// <summary>
+    /// The HTTP method.
+    /// </summary>
     public HttpMethod HttpMethod { get; set; }
 }
